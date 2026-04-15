@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter 💌</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+}
+
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  transition: 1s;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(100%);
+}
+
+.envelope {
+  width: 280px;
+  height: 180px;
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.letter {
+  width: 80%;
+  max-width: 520px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  font-family: 'Brush Script MT', cursive;
+  font-style: italic;
+  line-height: 1.9;
+  text-align: center;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 20px;
+  background: #ff6b81;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #ff4d6d;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-600px); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <div class="envelope" onclick="goTo(1,2)">💌 Click to Open</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+  <div class="letter">
+    <h2>Dear ❤️,</h2>
+    <p id="text1"></p>
+  </div>
+  <button onclick="goTo(2,3)">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3">
+  <div class="letter">
+    <p id="text2"></p>
+  </div>
+  <button onclick="goTo(3,4)">Next 💖</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page hidden" id="page4">
+  <div class="letter">
+    <p id="text3"></p>
+
+    <p>
+      No matter where life takes us, I will always keep these memories close to my heart.  
+      You are truly special to me 💖
+    </p>
+
+    <img src="https://i.pinimg.com/1200x/66/65/71/666571d3e357fc4fc00d8155c14f69d3.jpg"
+         style="margin-top:20px; width:250px; border-radius:15px;"><br><br>
+
+    <button onclick="goTo(4,5)">One More Thing 💌</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page hidden" id="page5">
+  <div class="letter">
+    <p>
+      Thanks for my girl ❤️<br>
+      You are with me in my hopeless situations.<br>
+      You control yourself even when I show my anger.<br>
+      Thank you so much for everything, bangaram 💖
+    </p>
+
+    <h2>😘</h2>
+  </div>
+</div>
+
+<script>
+const messages = [
+  "From the moment you came into my life, everything started feeling brighter and more meaningful.",
+  "Every smile of yours makes my day better. You are truly special to me.",
+  "Sometimes words feel too small, but I hope you understand how much you mean to me."
+];
+
+function goTo(current, next) {
+  document.getElementById('page' + current).classList.add('hidden');
+  document.getElementById('page' + next).classList.remove('hidden');
+
+  if(next === 2) { typeText('text1', messages[0]); createHearts(); }
+  if(next === 3) { typeText('text2', messages[1]); }
+  if(next === 4) { typeText('text3', messages[2]); }
+}
+
+function typeText(id, msg) {
+  let i = 0;
+  const el = document.getElementById(id);
+  el.innerHTML = '';
+
+  function typing() {
+    if (i < msg.length) {
+      el.innerHTML += msg.charAt(i);
+      i++;
+      setTimeout(typing, 40);
+    }
+  }
+  typing();
+}
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = '100vh';
+    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+</script>
+
+<!->
+<audio id="bgMusic" loop>
+  <source src=""C:\Users\K Yaswanth\OneDrive\Desktop\WD\music.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let musicStarted = false;
+
+document.addEventListener("click", function () {
+  const music = document.getElementById("bgMusic");
+
+  if (!musicStarted) {
+    musicStarted = true;
+
+    music.currentTime = 10; // start from 10 sec (safer than 60)
+    music.play().then(() => {
+      console.log("Music playing");
+    }).catch(err => {
+      console.log("Error:", err);
+    });
+  }
+});
+</script>
+</body>
+</html>
